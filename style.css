@@ -1,0 +1,364 @@
+/* =============================================
+   PULSE.DASH — style.css
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #c9a84c;
+  --gold-dark: #a07830;
+  --bg: #0f0f13;
+  --surface: #1a1a22;
+  --card: #1e1e28;
+  --card-hover: #24242f;
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(201,168,76,0.4);
+  --text: #f0ede8;
+  --muted: #9994a8;
+  --hint: #605c70;
+  --green: #22c55e;
+  --red: #ef4444;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.dash {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ── Weather Bar ── */
+.weather-bar {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .weather-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.city-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--gold);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  width: 170px;
+  outline: none;
+  padding: 4px 0;
+  caret-color: var(--gold);
+}
+
+.city-input::placeholder {
+  color: var(--hint);
+  font-weight: 400;
+}
+
+.search-btn {
+  background: var(--gold);
+  color: #1a1000;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.search-btn:hover {
+  opacity: 0.85;
+}
+
+.error-msg {
+  color: var(--red);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+.weather-center {
+  text-align: center;
+}
+
+.temp-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.weather-desc {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+}
+
+.feels-like {
+  font-size: 11px;
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  margin-top: 4px;
+}
+
+.weather-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.w-stat {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 0.5px solid var(--border);
+}
+
+.w-stat-label {
+  font-size: 9px;
+  color: var(--hint);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-family: 'DM Mono', monospace;
+}
+
+.w-stat-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 3px;
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ── Forecast ── */
+.forecast-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .forecast-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.fc-cell {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.fc-day {
+  font-size: 9px;
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.fc-icon {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.fc-temp {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fc-low {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── Crypto Grid ── */
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.crypto-card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.crypto-card:hover {
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.crypto-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.crypto-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.crypto-symbol {
+  font-size: 10px;
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.crypto-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.crypto-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.crypto-change {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  margin-top: 3px;
+}
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+
+/* Sparkline */
+.mini-chart {
+  margin-top: 10px;
+  height: 40px;
+}
+
+.sparkline {
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+/* ── Loading & Errors ── */
+.loading-text {
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  padding: 1rem 0;
+}
+
+/* ── Footer ── */
+.foot {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+}

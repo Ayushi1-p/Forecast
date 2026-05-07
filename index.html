@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE.DASH — Weather & Crypto</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="dash">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">PULSE<span>.</span>DASH</div>
+      <div class="live-badge">
+        <div class="dot"></div>
+        LIVE FEED
+      </div>
+    </header>
+
+    <!-- Weather Section -->
+    <section class="weather-bar">
+      <div class="search-col">
+        <div class="city-row">
+          <input class="city-input" id="cityInput" placeholder="Enter city..." value="New Delhi" />
+          <button class="search-btn" onclick="fetchWeather()">Go</button>
+        </div>
+        <div id="weatherError" class="error-msg"></div>
+      </div>
+
+      <div class="weather-center" id="weatherCenter">
+        <div class="loading-text">Loading weather…</div>
+      </div>
+
+      <div class="weather-stats" id="weatherStats"></div>
+    </section>
+
+    <!-- 7-Day Forecast -->
+    <div id="forecastSection" style="display:none">
+      <p class="section-title">7-day forecast</p>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+
+    <!-- Crypto Section -->
+    <p class="section-title">Crypto Markets</p>
+    <div class="crypto-grid" id="cryptoGrid">
+      <div class="loading-text">Fetching prices…</div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <span>Open-Meteo API · CoinGecko API</span>
+      <span id="lastUpdated"></span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
